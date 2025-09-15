@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+    <title>Go-Stop Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="window-controls">
+        <button id="fullscreen-btn">전체 화면</button>
+        <button id="exit-game-btn">게임 종료</button>
+    </div>
+
+    <div id="game-board">
+        <div id="ai-area">
+            <div id="ai-hand" class="hand"></div>
+            <div class="captured-container">
+                <div id="ai-captured" class="captured-area">
+                    <div class="captured-sections">
+                        <div class="section">
+                            <h5>광 (<span id="ai-gwang-count">0</span>)</h5>
+                            <div id="ai-gwang" class="captured-cards"></div>
+                        </div>
+                        <div class="section">
+                            <h5>십 (<span id="ai-yeol-count">0</span>)</h5>
+                            <div id="ai-yeol" class="captured-cards"></div>
+                        </div>
+                        <div class="section">
+                            <h5>띠 (<span id="ai-tti-count">0</span>)</h5>
+                            <div id="ai-tti" class="captured-cards"></div>
+                        </div>
+                        <div class="section">
+                            <h5>피 (<span id="ai-pi-count">0</span>)</h5>
+                            <div id="ai-pi" class="captured-cards"></div>
+                        </div>
+                    </div>
+                </div>
+                <h2 class="player-name">서울할머니</h2>
+            </div>
+            <div class="ai-bottom-row">
+                <div id="info-area">
+                    <div class="info-container">
+                        <div class="player-info-box ai-info">
+                            서울할머니 | 점수: <span id="ai-score">0</span> | 판돈: <span id="ai-money">50000</span> 원
+                        </div>
+                        <div class="player-info-box player-info">
+                            김여사 | 점수: <span id="player-score">0</span> | 판돈: <span id="player-money">50000</span> 원
+                        </div>
+                    </div>
+                    <div id="action-log"></div>
+                </div>
+            </div>
+        </div>
+        <div id="floor-area">
+            <div id="floor" class="floor"></div>
+            <div id="deck-area">
+                <div class="card card-back">
+                    <img src="images/Hanafuda_card_back_Alt.svg.png" alt="Deck">
+                </div>
+                <span id="deck-count">50</span>
+            </div>
+        </div>
+        <div id="player-area">
+            <div class="captured-container">
+                <div id="player-captured" class="captured-area">
+                    <div class="captured-sections">
+                        <div class="section">
+                            <h5>광 (<span id="player-gwang-count">0</span>)</h5>
+                            <div id="player-gwang" class="captured-cards"></div>
+                        </div>
+                        <div class="section">
+                            <h5>십 (<span id="player-yeol-count">0</span>)</h5>
+                            <div id="player-yeol" class="captured-cards"></div>
+                        </div>
+                        <div class="section">
+                            <h5>띠 (<span id="player-tti-count">0</span>)</h5>
+                            <div id="player-tti" class="captured-cards"></div>
+                        </div>
+                        <div class="section">
+                            <h5>피 (<span id="player-pi-count">0</span>)</h5>
+                            <div id="player-pi" class="captured-cards"></div>
+                        </div>
+                    </div>
+                </div>
+                <h2 class="player-name"><span id="player-name-display">김여사</span></h2>
+            </div>
+            <div id="player-hand" class="hand"></div>
+        </div>
+    </div>
+
+    <div id="popup-overlay" class="hidden">
+        <div id="popup-modal">
+            <h3 id="popup-title"></h3>
+            <p id="popup-message"></p>
+            <div id="popup-choices" class="floor"></div> <!-- Area for card choices -->
+            <div id="popup-buttons">
+                <!-- Buttons are dynamically added via JS -->
+            </div>
+        </div>
+    </div>
+
+    <div id="setup-overlay" class="hidden">
+        <div id="setup-modal">
+            <h3>게임 설정</h3>
+            <p>이름, 판돈, 난이도를 설정하고 공유 링크를 만들어 보세요!</p>
+            <div class="setup-input-group">
+                <input type="text" id="input-player-name" placeholder="플레이어 이름" maxlength="10">
+                <input type="text" id="input-ai-name" placeholder="상대편 이름" maxlength="10">
+            </div>
+            <div class="setup-input-group">
+                <input type="number" id="input-money" placeholder="시작 판돈" value="50000" step="10000">
+            </div>
+            <div class="setup-input-group">
+                <h4>난이도</h4>
+                <div id="difficulty-selector">
+                    <button class="difficulty-btn" data-diff="easy">쉬움</button>
+                    <button class="difficulty-btn selected" data-diff="normal">보통</button>
+                    <button class="difficulty-btn" data-diff="hard">어려움</button>
+                </div>
+            </div>
+            <button id="start-shared-game-btn">게임 시작 & 공유 링크 생성</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
